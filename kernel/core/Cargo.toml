@@ -1,0 +1,15 @@
+[package]
+name = "samlet-kernel-core"
+version = "0.1.0"
+edition = "2024"
+description = "Samlets kerne uden Node-bindinger: samme Rust-kode som kernel/rust (portet med rust-anything)."
+license = "MIT"
+publish = false
+
+[lib]
+name = "samlet_kernel_core"
+path = "src/lib.rs"
+
+[dependencies]
+# preserve_order: nøglernes rækkefølge i svar skal svare til JavaScript-udgaven.
+serde_json = { version = "1", features = ["preserve_order"] }

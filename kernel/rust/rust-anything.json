@@ -1,0 +1,156 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "C:\\Users\\User\\.freebuff\\worktrees\\02781e77\\a3de53205723ac24679af57153760a6a8c094aaafbd6a2d3\\kernel\\original",
+  "unit": "index.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "samlet-kernel",
+  "exports": [
+    {
+      "name": "fanNoegle",
+      "file": "index.js",
+      "line": 15,
+      "params": [
+        {
+          "name": "tekst",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "faneTitel",
+      "file": "index.js",
+      "line": 27,
+      "params": [
+        {
+          "name": "fane",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "vinduestitel",
+      "file": "index.js",
+      "line": 32,
+      "params": [
+        {
+          "name": "fane",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "linkFane",
+      "file": "index.js",
+      "line": 37,
+      "params": [
+        {
+          "name": "link",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "linkTilGmail",
+      "file": "index.js",
+      "line": 47,
+      "params": [
+        {
+          "name": "link",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseArgs",
+      "file": "index.js",
+      "line": 56,
+      "params": [
+        {
+          "name": "args",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "envFane",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "antalFaner",
+      "file": "index.js",
+      "line": 105,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "faneNummer",
+      "file": "index.js",
+      "line": 110,
+      "params": [
+        {
+          "name": "fane",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

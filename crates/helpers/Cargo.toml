@@ -1,0 +1,18 @@
+[package]
+name = "samlet-helpers"
+version = "0.1.0"
+edition = "2024"
+description = "Fælles hjælpere for Samlet: find og hent yt-dlp, så afspilningen virker uden brugerens indgriben."
+license = "MIT"
+publish = false
+
+[lib]
+name = "samlet_helpers"
+path = "src/lib.rs"
+
+[dependencies]
+ureq = "3"
+sha2 = "0.10"
+# Windows-notifikationer (Toast) til "Samlet"
+windows = { version = "0.62", default-features = false, features = ["std", "Data_Xml_Dom", "UI_Notifications", "Foundation"] }
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }

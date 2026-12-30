@@ -1,0 +1,65 @@
+{
+  "unit": "index.js",
+  "files": 1,
+  "fingerprint": "3befe7fde9cc1e4b",
+  "file_sha256": {
+    "index.js": "7821ad5f08fbcf010a2c920ddb1861640ccc301956914ba5624b973f5b5fdf24"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 257,
+  "cases_hash": "24207c4c2b93730f",
+  "coverage": {
+    "lines": 99,
+    "reached": 99,
+    "files": [
+      {
+        "file": "index.js",
+        "lines": 99,
+        "reached": 99,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 257,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "index.js"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v26.15.1",
+    "v8": "14.6.202.34-node.59",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "da-DK"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "kernel/rust",
+      "--inputs",
+      "kernel/inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

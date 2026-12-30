@@ -1,0 +1,82 @@
+[package]
+name = "samlet"
+version = "0.1.0"
+edition = "2024"
+description = "Samlet: ét dansk skrivebordsprogram til YouTube, Twitch, Kick, WhatsApp, Messenger, Gmail og Google Kalender. Ren Rust; kun loginvinduet til Messenger bruger systemets webvisning."
+# Samlet som helhed er AGPL-3.0-or-later, fordi Messenger-fanen er det; de øvrige apps har egne licenser (se README).
+license = "AGPL-3.0-or-later"
+
+[[bin]]
+name = "samlet"
+path = "src/main.rs"
+
+[workspace]
+members = [
+    "apps/youtube",
+    "apps/twitch",
+    "apps/kick",
+    "apps/whatsapp",
+    "apps/messenger",
+    "apps/gmail",
+    "apps/calendar",
+    "crates/helpers",
+    "kernel/core",
+]
+# Kernel-craten med Node-bindinger er bygget med rust-anything og har sin egen værkstedsrod.
+exclude = ["kernel/rust"]
+resolver = "3"
+
+[dependencies]
+youtube-rs = { path = "apps/youtube" }
+twitch-rs = { path = "apps/twitch" }
+kick-rs = { path = "apps/kick" }
+whatsapp-rs = { path = "apps/whatsapp" }
+messenger-rs = { path = "apps/messenger" }
+gmail-rs = { path = "apps/gmail" }
+calendar-rs = { path = "apps/calendar" }
+# Samlets kerne (kommandolinje, links, fanenavne): portet til Rust med rust-anything.
+# kernel/core indlæser den samme port.rs, som rust-anything har prøvet i kernel/rust.
+samlet-kernel-core = { path = "kernel/core" }
+# Fælles hjælpere: yt-dlp og Windows-notifikationer.
+samlet-helpers = { path = "crates/helpers" }
+# GUI: egui tegnet på CPU'en ind i et almindeligt Win32-vindue (winit + softbuffer/GDI).
+egui = { version = "0.38", default-features = false }
+egui-winit = { version = "0.38", default-features = false, features = ["clipboard", "links"] }
+winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
+softbuffer = { version = "0.4", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_HiDpi",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_Storage_FileSystem",
+] }
+
+# Whatsapp-rs kræver to små rettelser i egui 0.38.0 og whatsapp-rust 0.8.0.
+# scripts/vendor.ps1 henter og patcher dem (samme patches som upstream).
+[patch.crates-io]
+egui = { path = "vendor/egui-0.38.0" }
+whatsapp-rust = { path = "vendor/whatsapp-rust-0.8.0" }
+
+# Én optimeret profil for hele programmet. Thin LTO bygger med alle kerner og
+# giver næsten samme fart som fat LTO uden den lange ventetid.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+strip = true
+panic = "unwind"
+
+# Tests og udviklingsbyg kører med optimerede afhængigheder (billeddeling m.m.).
+[profile.dev.package."*"]
+opt-level = 2

@@ -1,0 +1,94 @@
+[package]
+name = "messenger-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Native Messenger client written in Rust (egui UI, a web view only for logging in)"
+license = "AGPL-3.0-or-later"
+# Also where the app looks for updates (its GitHub releases).
+repository = "https://github.com/hieudepzai14122007-ship-it/messenger-rs-build"
+
+[lib]
+name = "messenger_rs"
+path = "src/lib.rs"
+
+[dependencies]
+# UI: samme egui 0.38.0 som resten af Samlet (inkl. rettelserne i vendor/).
+egui = { version = "=0.38.0", default-features = false }
+# "Samlet": fælles Windows-notifikationer med ét navn og ét ikon for hele programmet.
+samlet-helpers = { path = "../../crates/helpers" }
+# async + network
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "rustls-tls-native-roots"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "json", "gzip", "brotli", "deflate", "zstd", "multipart", "stream"] }
+# data
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+anyhow = "1"
+thiserror = "2"
+uuid = { version = "1.29", features = ["v4"] }
+rand = "0.10"
+url = "2.5"
+# time formatting in the UI
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+# logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+dirs = "7"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
+open = "5.4.5"
+# spell check in the message box (Hunspell dictionaries, pure Rust)
+spellbook = "0.4.2"
+unicode-normalization = "0.1"
+rfd = { version = "0.17", default-features = false, features = ["xdg-portal"] }
+# voice messages: Opus encoding/decoding, other audio decoding, microphone and speakers
+opus-pure = "0.2.6"
+symphonia = { version = "0.6.1", default-features = false, features = ["aac", "isomp4", "mp3", "ogg", "vorbis", "wav", "pcm"] }
+cpal = "0.18.2"
+# end-to-end encrypted chats: Signal protocol, Noise handshake, binary stanzas
+curve25519-dalek = "5.1"
+aes = "0.9"
+cbc = { version = "0.2", features = ["alloc", "block-padding"] }
+aes-gcm = "0.11"
+ctr = "0.10"
+hmac = "0.13"
+sha2 = "0.11"
+hkdf = "0.13"
+prost = "0.14"
+base64 = "0.23"
+flate2 = "1.1"
+keyring = "4.2"
+# encrypted chat history restore (Messenger PIN): HSM RSA/Ed25519 checks,
+# PBKDF2 for OPAQUE, ML-KEM-768 for Minos message keys
+ring = "0.17"
+ml-kem = "0.3.8"
+emojis = "0.9"
+
+
+# The Facebook login window (`--login-window`): the system web view, used only
+# while logging in. Not on Linux yet (it would need WebKitGTK installed).
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+wry = { version = "0.58", default-features = false }
+winit = "0.30"
+# The tray (notification area / menu bar) icon.
+tray-icon = { version = "0.21", default-features = false }
+
+# Desktop integration (src/desktop/): new-message notifications, the tray icon,
+# the unread badge and starting with the computer.
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+# Desktop notifications and the tray icon (StatusNotifierItem) over D-Bus, in Rust.
+notify-rust = { version = "4.11", default-features = false, features = ["z"] }
+ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }
+
+[target.'cfg(windows)'.dependencies]
+# Toasts with a reply box.
+windows = { version = "0.61", features = ["Data_Xml_Dom", "Foundation", "Foundation_Collections", "UI_Notifications"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Registry", "Win32_UI_Shell"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+mac-notification-sys = "0.6"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSDockTile", "NSResponder", "NSRunningApplication"] }
+

@@ -1,0 +1,9 @@
+{
+  "name": "samlet-kernel",
+  "version": "0.1.0",
+  "description": "Dansk logik for Samlet: kommandolinje, links og vinduestitel.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "license": "MIT"
+}
